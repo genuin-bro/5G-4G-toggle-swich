@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
+import android.os.Build
 import android.os.IBinder
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -33,6 +34,13 @@ class NetworkToggleTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            qsTile.state = Tile.STATE_UNAVAILABLE
+            qsTile.subtitle = "Requires Android 13+"
+            qsTile.updateTile()
+            return
+        }
+
         if (!isShizukuReady()) {
             qsTile.state = Tile.STATE_UNAVAILABLE
             qsTile.subtitle = "Start Shizuku"
