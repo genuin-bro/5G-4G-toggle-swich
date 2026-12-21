@@ -1,6 +1,6 @@
 package com.samajit.nettoggle;
 
 interface IShellService {
-    void destroy() = 16777114;
+    void destroy();
     boolean runCommand(String command);
 }
