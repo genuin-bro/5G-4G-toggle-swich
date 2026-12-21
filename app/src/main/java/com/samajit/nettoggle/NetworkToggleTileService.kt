@@ -22,6 +22,13 @@ class NetworkToggleTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            qsTile.state = Tile.STATE_UNAVAILABLE
+            qsTile.label = "5G Toggle"
+            qsTile.subtitle = "Requires Android 13+"
+            qsTile.updateTile()
+            return
+        }
         if (!isShizukuReady()) {
             qsTile.state = Tile.STATE_UNAVAILABLE
             qsTile.label = "5G Toggle"
