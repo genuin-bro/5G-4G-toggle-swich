@@ -1,123 +1,160 @@
 # SignalSwitch
 
-Switch your phone's preferred mobile network mode between **Auto**, **5G (NR only)**, and **4G (LTE + legacy)** using an Android Quick Settings tile.
+<p align="center">
+  <strong>Take control of your mobile network.</strong><br />
+  Switch between Auto, 5G NR-only and 4G from your Android phone — no root required.
+</p>
 
-SignalSwitch uses [Shizuku](https://shizuku.rikka.app/) to run the required system command. **Root is not required.**
+<p align="center">
+  <a href="https://github.com/genuin-bro/5G-4G-toggle-swich/actions/workflows/build.yml"><img src="https://github.com/genuin-bro/5G-4G-toggle-swich/actions/workflows/build.yml/badge.svg?branch=main" alt="Android build" /></a>
+  <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android&logoColor=white" alt="Android 13+" />
+  <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/access-Shizuku-4C8BF5" alt="Shizuku" />
+</p>
 
-> **Important:** Android manufacturers and mobile carriers handle network modes differently. SignalSwitch cannot guarantee that every mode is available or behaves identically on every phone. Test on your own device and SIM.
+SignalSwitch is an Android utility for changing the preferred mobile network types allowed by your device. It uses [Shizuku](https://shizuku.rikka.app/) to execute the required system command. **Root access is not required.**
+
+> [!WARNING]
+> Network-mode changes can interrupt mobile service. NR-only 5G may not register on carriers that use Non-Standalone (NSA) 5G with an LTE anchor. Availability and behavior depend on the phone, Android build, SIM and carrier. Keep a way to restore Auto or your device's normal network settings.
 
 ## Features
 
-- **Auto** — allows all network types in the app's configured automatic mode.
-- **5G** — requests NR-only mode.
-- **4G** — requests LTE and legacy network types, with NR disabled.
-- **Quick Settings tile** — switch modes from the notification shade.
-- **Call automation** — when a call is detected, SignalSwitch temporarily selects Auto and restores the preferred mode after the call ends.
-- **No root required** — Shizuku provides the shell access used by the app.
+| Feature | What it does |
+| --- | --- |
+| **Auto** | Applies SignalSwitch's configured all-supported-network mask. |
+| **5G** | Requests NR-only network mode. |
+| **4G** | Requests LTE and legacy network types, with NR disabled. |
+| **Quick Settings tile** | Cycles Auto → 5G → 4G from the notification shade. |
+| **Call automation** | Temporarily applies Auto during a call and restores the saved selection after the call. |
+| **Modern dashboard** | Material 3 interface with Shizuku onboarding and mode selection. |
+| **No root** | Uses the official Shizuku service for privileged command execution. |
 
-## Requirements
+## Compatibility
 
-- Android 13 or later for the Quick Settings tile.
-- A working installation of [official Shizuku](https://shizuku.rikka.app/).
-- A device and carrier that permit the requested network-mode changes.
-- Phone permission if you want automatic switching during calls.
+- Android 13 or later is required for the Quick Settings tile.
+- Minimum SDK: Android 10 (API 29).
+- Official [Shizuku](https://shizuku.rikka.app/) must be installed, running and authorized.
+- A supported device, active SIM and carrier configuration are required.
+- Phone permission is required only when enabling call automation.
 
-The project currently targets Android SDK 35. Actual support can vary by manufacturer, Android build, SIM configuration, and carrier.
+SignalSwitch currently targets Android SDK 35. A successful build does not guarantee that every device or carrier accepts every network-mode request.
 
-## Setup
+## Getting started
 
 ### 1. Install and start Shizuku
 
 1. Install the official Shizuku app.
-2. Enable **Developer options** and **Wireless debugging** in Android settings.
-3. Open Shizuku and follow its **Wireless debugging** pairing and start instructions.
-4. Keep Shizuku running.
+2. Enable Developer options and Wireless debugging.
+3. Follow Shizuku's [official Wireless debugging setup guide](https://shizuku.rikka.app/guide/setup/).
+4. Start the Shizuku service and leave it running.
 
-Shizuku's official guide: https://shizuku.rikka.app/guide/setup/
-
-### 2. Give SignalSwitch permission
+### 2. Connect SignalSwitch
 
 1. Open SignalSwitch.
-2. Grant the requested Phone permission if you want call automation.
-3. Tap the permission button in SignalSwitch and approve its Shizuku access request.
+2. On the welcome screen, confirm Shizuku is running.
+3. Tap **Grant Shizuku permission** and approve the request.
+4. The dashboard becomes available after permission is granted.
 
-SignalSwitch needs Shizuku to be running and its permission to be granted before the network command can run.
+### 3. Enable optional call automation
 
-### 3. Add the Quick Settings tile
+Turn on **Use Auto during calls** in the dashboard. Android will ask for Phone permission. Grant it to allow call-state detection. If permission is denied, call automation remains disabled; manual network switching continues to be available.
 
-1. Pull down the notification shade fully.
-2. Open the Quick Settings edit screen.
-3. Find the SignalSwitch / network tile and drag it into your active tiles.
-4. Tap the tile to cycle through **Auto → 5G → 4G → Auto**.
+### 4. Add the Quick Settings tile
 
-The tile reports when Shizuku is unavailable. Start Shizuku again if needed.
+1. Expand Android Quick Settings.
+2. Open the tile editor.
+3. Find SignalSwitch and add its tile.
+4. Tap the tile to cycle through Auto → 5G → 4G.
 
-## Optional: Turning Developer options off
+## Developer options note
 
-On the maintainer's test device — **Samsung Galaxy S23 FE, Android 16, official Shizuku** — Shizuku and SignalSwitch continued working after Developer options were turned off. The maintainer also reported that Google Pay worked in that setup.
+On one maintainer test setup — Samsung Galaxy S23 FE, Android 16 and official Shizuku — SignalSwitch continued working after Developer options were turned off. This is a device-specific observation, not a general guarantee.
 
-This is a device-specific test result, **not a guarantee for all Android phones**.
+An ADB utility such as aShell may be used as an optional part of an individual Shizuku setup workflow. It is not a SignalSwitch dependency and does not replace Shizuku. Always verify that Shizuku remains active before relying on the app.
 
-Some users may use an ADB utility such as **aShell** with Wireless debugging as part of their own setup workflow. aShell is optional and is not a SignalSwitch dependency. It does not replace Shizuku; SignalSwitch still requires Shizuku to be running and authorized.
+## Build from source
 
-If you try turning Developer options off, first verify that Shizuku still shows as running and that SignalSwitch can change modes. If Shizuku stops, enable Developer options again and follow Shizuku's setup instructions. Do not assume that hiding or turning off Developer options disables every debugging-related service, or that every banking/UPI app will behave the same way.
+### Requirements
 
-## How call automation works
+- Android Studio with a compatible Android SDK
+- JDK 17
+- Gradle 8.9 (the CI workflow uses this version)
 
-When Android reports an incoming or active call, SignalSwitch temporarily applies Auto mode. When the call ends, it restores the user's saved preferred mode.
+### Build
 
-- The temporary Auto mode is not intended to overwrite your saved choice.
-- If you choose another mode from the Quick Settings tile during a call, that becomes the preferred mode restored after the call.
-- Grant Phone permission for call detection.
-- Call automation should be tested on your own device; phone manufacturers may restrict background broadcasts or phone-state access.
+```bash
+git clone https://github.com/genuin-bro/5G-4G-toggle-swich.git
+cd 5G-4G-toggle-swich
+gradle assembleDebug
+```
 
-## Network-mode notes
+The debug APK is generated at:
 
-- **5G / NR only** requests NR-only network mode. Some 5G deployments use Non-Standalone (NSA) 5G, which depends on an LTE anchor. NR-only can therefore cause loss of service or prevent registration on some networks.
-- **4G** disables NR in the configured allowed-network mask and retains LTE and legacy network types.
-- **Auto** applies the app's configured all-supported-network mask. It does not force your carrier to provide 5G or any particular signal quality.
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-Changing the preferred network mode may temporarily interrupt mobile data or calls. If you lose service, switch back to Auto using the tile when possible, or use your phone's network settings.
+You can also open the cloned project in Android Studio and build the `app` configuration.
+
+## How it works
+
+SignalSwitch stores the user's preferred mode and sends the corresponding allowed-network-types command through a Shizuku UserService. Commands are processed asynchronously so the interface can update without waiting for the radio operation to finish.
+
+The app currently applies the mode to the default data subscription. Multi-SIM selection and reading the modem's actual registered network mode are not presented as supported features.
 
 ## Troubleshooting
 
-**The tile says “Start Shizuku”**
-- Open Shizuku and check that its service is running.
-- Make sure SignalSwitch has Shizuku permission.
+<details>
+<summary><strong>Shizuku is not detected</strong></summary>
 
-**The tile is unavailable or the mode change fails**
-- Confirm that the device is running Android 13 or later.
-- Check that the SIM is active and selected as the default data SIM.
-- Restart Shizuku and try again.
-- Some manufacturers or carriers may block or ignore the requested command.
+- Open Shizuku and confirm its service is running.
+- Re-grant SignalSwitch permission from Shizuku if needed.
+- Return to SignalSwitch and retry.
+</details>
 
-**Call automation does not work**
-- Grant SignalSwitch Phone permission.
-- Check whether your device restricts background activity.
-- Test with a normal call; behavior can vary by Android version and manufacturer.
+<details>
+<summary><strong>The mode change fails or has no visible effect</strong></summary>
 
-**5G-only mode loses signal**
-- Your carrier may use NSA 5G or may not allow NR-only registration. Return to Auto or use 4G.
+- Confirm that a SIM is active and selected for mobile data.
+- Restart Shizuku and retry.
+- Check whether your manufacturer or carrier allows the requested network mode.
+- Remember that the displayed selection is the requested preference; it is not a live reading of the modem's registered radio technology.
+</details>
 
-## Building from source
+<details>
+<summary><strong>Call automation does not activate</strong></summary>
 
-1. Clone this repository.
-2. Open the project in Android Studio.
-3. Allow Gradle to sync.
-4. Build the app using the Android Gradle build tools.
+- Enable the feature in the dashboard.
+- Grant Phone permission when Android asks.
+- Check device battery/background restrictions.
+- Test with a normal cellular call. Behavior may vary by Android version and manufacturer.
+</details>
 
-The project uses Kotlin, Android Gradle Plugin, AndroidX, Material Components, and the Shizuku API/provider libraries.
+<details>
+<summary><strong>5G NR-only causes loss of service</strong></summary>
+
+Some carriers use NSA 5G, which requires an LTE anchor. Return to Auto or 4G using the tile, or restore the preferred network mode in Android Settings.
+</details>
 
 ## Privacy and permissions
 
-- Shizuku is used to execute the network-mode command.
-- Phone permission is used for call-state detection and call automation.
-- The app's current implementation uses the default data subscription and its SIM slot when applying a mode.
+- **Shizuku access:** used to execute the network-mode command.
+- **Phone permission:** used only for call-state detection when call automation is enabled.
+- The app stores local preferences such as the selected mode and call automation setting.
+- SignalSwitch does not need your Google account credentials or UPI app data.
 
-## Disclaimer
-
-SignalSwitch is an independent project and is not affiliated with Google, Samsung, Android, or the Shizuku project. Network availability, emergency calling, carrier behavior, and third-party app compatibility are outside the app's control. Use network-mode changes carefully and keep a working way to restore your device's normal network settings.
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 ## Contributing
 
-Bug reports and tested device details are welcome. When reporting an issue, include your phone model, Android version, carrier (if comfortable sharing), SIM configuration, Shizuku version, and the steps to reproduce it. Do not post private account information or personal identifiers.
+Bug reports, pull requests and tested device reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change.
+
+When reporting a device-specific issue, include the phone model, Android version, carrier (optional), SIM configuration, Shizuku version and exact reproduction steps. Never include passwords, account numbers or other private information.
+
+## Project status
+
+SignalSwitch is under active development. Treat builds as testing software until a release is published. Network switching, call automation and Quick Settings behavior must be verified on physical devices.
+
+## Disclaimer
+
+SignalSwitch is an independent community project and is not affiliated with Google, Samsung, Android or the Shizuku project. It cannot guarantee network availability, emergency calling behavior, carrier support or compatibility with third-party apps. Use at your own risk and follow your carrier's terms.
