@@ -1,72 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true" android:background="#0B1220">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="22dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="SIGNALSWITCH" android:textColor="#8EA7FF" android:textSize="12sp"
-            android:letterSpacing="0.16" android:textStyle="bold" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="Your network.\nYour control."
-            android:textColor="#F7F8FC" android:textSize="32sp" android:textStyle="bold" />
-        <TextView android:id="@+id/txtStatus" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="18dp"
-            android:padding="16dp" android:background="#17243A"
-            android:text="Checking Shizuku connection…" android:textColor="#D7E0F4" android:textSize="14sp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="26dp" android:text="CURRENT NETWORK MODE"
-            android:textColor="#9EACC5" android:textSize="12sp" android:textStyle="bold" />
-        <TextView android:id="@+id/txtCurrentMode" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="6dp"
-            android:text="Auto" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="22dp" android:text="CHOOSE A MODE"
-            android:textColor="#9EACC5" android:textSize="12sp" android:textStyle="bold" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" android:orientation="horizontal">
-            <Button android:id="@+id/btnAuto" android:layout_width="0dp" android:layout_height="58dp"
-                android:layout_weight="1" android:layout_marginEnd="5dp" android:text="↻  Auto"
-                android:textAllCaps="false" android:textStyle="bold" />
-            <Button android:id="@+id/btn5g" android:layout_width="0dp" android:layout_height="58dp"
-                android:layout_weight="1" android:layout_marginHorizontal="5dp" android:text="5G"
-                android:textAllCaps="false" android:textStyle="bold" />
-            <Button android:id="@+id/btn4g" android:layout_width="0dp" android:layout_height="58dp"
-                android:layout_weight="1" android:layout_marginStart="5dp" android:text="4G"
-                android:textAllCaps="false" android:textStyle="bold" />
-        </LinearLayout>
-        <TextView android:id="@+id/txtModeDescription" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:text="Auto selects all network types supported by your phone and carrier."
-            android:textColor="#AEBBD0" android:textSize="13sp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="26dp" android:padding="16dp" android:orientation="vertical"
-            android:background="#17243A">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="CALL AUTOMATION" android:textColor="#FFFFFF"
-                android:textSize="15sp" android:textStyle="bold" />
-            <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchCallAutomation"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:text="Temporarily use Auto during calls"
-                android:textColor="#D7E0F4" android:checked="true" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="When the call ends, your last selected mode is restored. Changing the mode during a call updates what will be restored."
-                android:textColor="#AEBBD0" android:textSize="12sp" />
-        </LinearLayout>
-        <Button android:id="@+id/btnGrantPermission" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="22dp"
-            android:text="Connect Shizuku / Grant permission" android:textAllCaps="false" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:text="QUICK SETTINGS TILE"
-            android:textColor="#9EACC5" android:textSize="12sp" android:textStyle="bold" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:padding="16dp" android:background="#17243A"
-            android:text="Swipe down twice → Edit buttons → find SignalSwitch / Network → drag it into your Quick Settings panel. Tap the tile to cycle Auto → 5G → 4G."
-            android:textColor="#D7E0F4" android:textSize="13sp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" android:layout_marginBottom="18dp"
-            android:text="5G mode is NR-only and may disconnect on carriers that require an LTE anchor for NSA 5G. Availability depends on your device, SIM and carrier."
-            android:textColor="#8291AA" android:textSize="11sp" />
-    </LinearLayout>
-</ScrollView>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#080E1C">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<ImageView android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_launcher_foreground" android:contentDescription="SignalSwitch"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SignalSwitch" android:textColor="#F4F7FF" android:textSize="21sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SMART NETWORK CONTROL" android:textColor="#8CA7D4" android:textSize="10sp"/>
+</LinearLayout>
+<TextView android:id="@+id/txtShizukuBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="9dp" android:text="● CONNECTED" android:textColor="#55E6A5" android:background="#15352F" android:textSize="10sp" android:textStyle="bold"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Your network.&#10;Your control." android:textColor="#F5F7FF" android:textSize="32sp" android:textStyle="bold"/>
+<TextView android:id="@+id/txtStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:padding="16dp" android:background="#14213A" android:text="Ready to switch" android:textColor="#C9D7EF" android:textSize="13sp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="CURRENT NETWORK MODE" android:textColor="#8CA7D4" android:textSize="11sp" android:textStyle="bold"/>
+<TextView android:id="@+id/txtCurrentMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Auto" android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="SELECT NETWORK" android:textColor="#8CA7D4" android:textSize="11sp" android:textStyle="bold"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+<Button android:id="@+id/btnAuto" android:layout_width="0dp" android:layout_height="62dp" android:layout_weight="1" android:layout_marginEnd="5dp" android:text="↻ Auto" android:textAllCaps="false"/>
+<Button android:id="@+id/btn5g" android:layout_width="0dp" android:layout_height="62dp" android:layout_weight="1" android:layout_marginHorizontal="5dp" android:text="5G" android:textAllCaps="false"/>
+<Button android:id="@+id/btn4g" android:layout_width="0dp" android:layout_height="62dp" android:layout_weight="1" android:layout_marginStart="5dp" android:text="4G" android:textAllCaps="false"/>
+</LinearLayout>
+<TextView android:id="@+id/txtModeDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Auto selects all supported network types." android:textColor="#AAB9D5" android:textSize="13sp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:padding="18dp" android:orientation="vertical" android:background="#14213A">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CALL AUTOMATION" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+<androidx.appcompat.widget.SwitchCompat android:id="@+id/switchCallAutomation" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Use Auto during calls" android:textColor="#D7E2F5" android:checked="true"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Restore your selected mode when the call ends." android:textColor="#9FB0CE" android:textSize="12sp"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="QUICK SETTINGS" android:textColor="#8CA7D4" android:textSize="11sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="16dp" android:background="#14213A" android:text="Add the SignalSwitch tile from your Quick Settings edit screen to switch modes without opening the app." android:textColor="#C9D7EF" android:textSize="13sp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_marginBottom="20dp" android:text="5G NR-only can lose service on NSA networks that require an LTE anchor." android:textColor="#8192AF" android:textSize="11sp"/>
+</LinearLayout></ScrollView>
