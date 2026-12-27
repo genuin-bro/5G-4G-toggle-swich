@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -53,7 +54,18 @@ class MainActivity : ComponentActivity() {
     private val callAutomation = mutableStateOf(true)
     private var latestModeRequest = 0
     private val permissionRequestCode = 100
-    private val phonePermissionRequestCode = 101
+    private val requestPhonePermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        callAutomation.value = granted
+        getSharedPreferences("net_toggle_prefs", MODE_PRIVATE)
+            .edit().putBoolean("call_automation_enabled", granted).apply()
+        dashboardStatus.value = if (granted) {
+            "Call automation enabled · Auto will be used during calls."
+        } else {
+            "Phone permission denied · call automation remains off."
+        }
+    }
 
     private val permissionListener = Shizuku.OnRequestPermissionResultListener { _, result ->
         refreshShizukuState()
@@ -95,10 +107,7 @@ class MainActivity : ComponentActivity() {
                             prefs.edit().putBoolean("call_automation_enabled", true).apply()
                             dashboardStatus.value = "Call automation enabled."
                         } else {
-                            requestPermissions(
-                                arrayOf(Manifest.permission.READ_PHONE_STATE),
-                                phonePermissionRequestCode
-                            )
+                            requestPhonePermission.launch(Manifest.permission.READ_PHONE_STATE)
                         }
                     }
                 )
@@ -167,25 +176,6 @@ class MainActivity : ComponentActivity() {
         NetworkModeController.MODE_NR_ONLY -> "5G"
         NetworkModeController.MODE_WITHOUT_NR -> "4G"
         else -> "Auto"
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == phonePermissionRequestCode) {
-            val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
-            callAutomation.value = granted
-            getSharedPreferences("net_toggle_prefs", MODE_PRIVATE)
-                .edit().putBoolean("call_automation_enabled", granted).apply()
-            dashboardStatus.value = if (granted) {
-                "Call automation enabled · Auto will be used during calls."
-            } else {
-                "Phone permission denied · call automation remains off."
-            }
-        }
     }
 
     override fun onResume() {
