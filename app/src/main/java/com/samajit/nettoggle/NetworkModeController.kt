@@ -19,10 +19,14 @@ object NetworkModeController {
     private const val MASK_WITHOUT_NR = "01001111101111111111"
 
     fun applyMode(context: Context, mode: Int, onComplete: (Boolean) -> Unit) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            !Shizuku.pingBinder() ||
-            Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
-        ) {
+        val shizukuReady = try {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                Shizuku.pingBinder() &&
+                Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
+        } catch (_: Exception) {
+            false
+        }
+        if (!shizukuReady) {
             onComplete(false)
             return
         }
