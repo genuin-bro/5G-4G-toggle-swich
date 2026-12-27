@@ -18,7 +18,8 @@ class PhoneStateReceiver : BroadcastReceiver() {
                 if (!prefs.getBoolean(KEY_CALL_AUTOMATION, true) || callActive) return
                 prefs.edit().putBoolean(KEY_CALL_ACTIVE, true).apply()
                 val pendingResult = goAsync()
-                NetworkModeController.applyMode(context.applicationContext, NetworkModeController.MODE_AUTO) {
+                NetworkModeController.applyMode(context.applicationContext, NetworkModeController.MODE_AUTO) { success ->
+                    if (!success) prefs.edit().putBoolean(KEY_CALL_ACTIVE, false).apply()
                     pendingResult.finish()
                 }
             }
