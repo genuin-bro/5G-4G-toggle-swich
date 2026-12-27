@@ -5,12 +5,15 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.os.Handler
+import android.os.Looper
 import rikka.shizuku.Shizuku
 
 class NetworkToggleTileService : TileService() {
     private val prefsName = "net_toggle_prefs"
     private val keyMode = "network_mode"
     private val keyCallActive = "call_active"
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onStartListening() {
         super.onStartListening()
@@ -28,49 +31,42 @@ class NetworkToggleTileService : TileService() {
             qsTile.updateTile()
             return
         }
-        updateTile(getSharedPreferences(prefsName, MODE_PRIVATE).getInt(keyMode, 0))
+        renderMode(getSharedPreferences(prefsName, MODE_PRIVATE).getInt(keyMode, 0))
     }
 
     override fun onClick() {
         super.onClick()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !isShizukuReady()) {
             qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.subtitle = "Requires Android 13+"
-            qsTile.updateTile()
-            return
-        }
-
-        if (!isShizukuReady()) {
-            qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.subtitle = "Start Shizuku"
+            qsTile.subtitle = if (Build.VERSION.SDK_INT < 33) "Requires Android 13+" else "Start Shizuku"
             qsTile.updateTile()
             return
         }
 
         val prefs = getSharedPreferences(prefsName, MODE_PRIVATE)
-        val currentMode = prefs.getInt(keyMode, NetworkModeController.MODE_AUTO)
-        val nextMode = (currentMode + 1) % 3
+        val current = prefs.getInt(keyMode, NetworkModeController.MODE_AUTO)
+        val next = (current + 1) % 3
 
-        // During a call the phone stays on Auto. Let the user change the
-        // preferred mode; it will be applied when the call ends.
-        if (prefs.getBoolean(keyCallActive, false)) {
-            prefs.edit().putInt(keyMode, nextMode).apply()
-            updateTile(nextMode)
-            return
-        }
+        // The tile responds immediately; radio switching continues asynchronously.
+        prefs.edit().putInt(keyMode, next).apply()
+        renderMode(next)
+        if (prefs.getBoolean(keyCallActive, false)) return
 
-        NetworkModeController.applyMode(this, nextMode) { success ->
-            if (success) {
-                prefs.edit().putInt(keyMode, nextMode).apply()
-                updateTile(nextMode)
-            } else {
-                qsTile.subtitle = "Network change failed"
-                qsTile.updateTile()
+        NetworkModeController.applyMode(this, next) { success ->
+            mainHandler.post {
+                if (!success) {
+                    prefs.edit().putInt(keyMode, current).apply()
+                    renderMode(current)
+                    qsTile.subtitle = "Change failed — tap to retry"
+                    qsTile.updateTile()
+                } else {
+                    renderMode(next)
+                }
             }
         }
     }
 
-    private fun updateTile(mode: Int) {
+    private fun renderMode(mode: Int) {
         when (mode) {
             NetworkModeController.MODE_NR_ONLY -> {
                 qsTile.state = Tile.STATE_ACTIVE
@@ -91,7 +87,6 @@ class NetworkToggleTileService : TileService() {
                 qsTile.icon = Icon.createWithResource(this, R.drawable.ic_auto)
             }
         }
-
         if (getSharedPreferences(prefsName, MODE_PRIVATE).getBoolean(keyCallActive, false)) {
             qsTile.subtitle = "Auto during call; restores after"
         }
@@ -101,7 +96,5 @@ class NetworkToggleTileService : TileService() {
     private fun isShizukuReady(): Boolean = try {
         Shizuku.pingBinder() &&
             Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
-    } catch (_: Exception) {
-        false
-    }
+    } catch (_: Exception) { false }
 }
