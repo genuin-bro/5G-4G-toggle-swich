@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -53,7 +54,18 @@ class MainActivity : ComponentActivity() {
     private val callAutomation = mutableStateOf(true)
     private var latestModeRequest = 0
     private val permissionRequestCode = 100
-    private val phonePermissionRequestCode = 101
+    private val requestPhonePermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        callAutomation.value = granted
+        getSharedPreferences("net_toggle_prefs", MODE_PRIVATE)
+            .edit().putBoolean("call_automation_enabled", granted).apply()
+        dashboardStatus.value = if (granted) {
+            "Call automation enabled · Auto will be used during calls."
+        } else {
+            "Phone permission denied · call automation remains off."
+        }
+    }
 
     private val permissionListener = Shizuku.OnRequestPermissionResultListener { _, result ->
         refreshShizukuState()
@@ -70,7 +82,8 @@ class MainActivity : ComponentActivity() {
         Shizuku.addRequestPermissionResultListener(permissionListener)
         val prefs = getSharedPreferences("net_toggle_prefs", MODE_PRIVATE)
         selectedMode.intValue = prefs.getInt("network_mode", NetworkModeController.MODE_AUTO)
-        callAutomation.value = prefs.getBoolean("call_automation_enabled", true)
+        callAutomation.value = prefs.getBoolean("call_automation_enabled", true) &&
+            checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
         refreshShizukuState()
 
         setContent {
@@ -85,8 +98,17 @@ class MainActivity : ComponentActivity() {
                     onConnect = ::connectShizuku,
                     onModeSelected = ::selectMode,
                     onCallAutomationChanged = { enabled ->
-                        callAutomation.value = enabled
-                        prefs.edit().putBoolean("call_automation_enabled", enabled).apply()
+                        if (!enabled) {
+                            callAutomation.value = false
+                            prefs.edit().putBoolean("call_automation_enabled", false).apply()
+                            dashboardStatus.value = "Call automation is off."
+                        } else if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
+                            callAutomation.value = true
+                            prefs.edit().putBoolean("call_automation_enabled", true).apply()
+                            dashboardStatus.value = "Call automation enabled."
+                        } else {
+                            requestPhonePermission.launch(Manifest.permission.READ_PHONE_STATE)
+                        }
                     }
                 )
             }
@@ -159,6 +181,12 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         refreshShizukuState()
+        val phoneGranted = checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
+        if (!phoneGranted && callAutomation.value) {
+            callAutomation.value = false
+            getSharedPreferences("net_toggle_prefs", MODE_PRIVATE)
+                .edit().putBoolean("call_automation_enabled", false).apply()
+        }
     }
 
     override fun onDestroy() {
