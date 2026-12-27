@@ -16,14 +16,14 @@ class NetworkToggleTileService : TileService() {
         super.onStartListening()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.label = "5G Toggle"
+            qsTile.label = "Network"
             qsTile.subtitle = "Requires Android 13+"
             qsTile.updateTile()
             return
         }
         if (!isShizukuReady()) {
             qsTile.state = Tile.STATE_UNAVAILABLE
-            qsTile.label = "5G Toggle"
+            qsTile.label = "Network"
             qsTile.subtitle = "Start Shizuku"
             qsTile.updateTile()
             return
@@ -74,20 +74,20 @@ class NetworkToggleTileService : TileService() {
         when (mode) {
             NetworkModeController.MODE_NR_ONLY -> {
                 qsTile.state = Tile.STATE_ACTIVE
-                qsTile.label = "5G Only"
+                qsTile.label = "5G"
                 qsTile.subtitle = "NR only"
                 qsTile.icon = Icon.createWithResource(this, R.drawable.ic_5g)
             }
             NetworkModeController.MODE_WITHOUT_NR -> {
                 qsTile.state = Tile.STATE_INACTIVE
-                qsTile.label = "Without NR"
-                qsTile.subtitle = "LTE and legacy networks"
+                qsTile.label = "4G"
+                qsTile.subtitle = "LTE + legacy"
                 qsTile.icon = Icon.createWithResource(this, R.drawable.ic_4g)
             }
             else -> {
                 qsTile.state = Tile.STATE_ACTIVE
                 qsTile.label = "Auto"
-                qsTile.subtitle = "5G/4G/3G/2G"
+                qsTile.subtitle = "All supported networks"
                 qsTile.icon = Icon.createWithResource(this, R.drawable.ic_auto)
             }
         }

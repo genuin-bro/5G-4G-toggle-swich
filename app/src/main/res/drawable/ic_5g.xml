@@ -1,6 +1,13 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M4,3h8v3H7v4h4v3H7v5h5v3H4zM15,3h5v3h-5v4h5v11h-3v-8h-2v8h-3V6a3,3 0,0 1,3 -3z" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Bold, centered 5G glyph designed for the compact Quick Settings tile. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M2.5,4h8v2.8H5.3v3.1h3.2c2.3,0 3.7,1.5 3.7,3.8v2.5c0,2.3 -1.5,3.8 -3.8,3.8H2.8v-2.8h5.4c0.7,0 1.1,-0.4 1.1,-1.1v-2.3c0,-0.7 -0.4,-1.1 -1.1,-1.1H2.5z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M21.5,4v2.8h-5.1c-0.7,0 -1.1,0.4 -1.1,1.1v8.8c0,0.7 0.4,1.1 1.1,1.1h2.2v-3.2h-2v-2.7h4.9v8.1h-5.3c-2.3,0 -3.8,-1.5 -3.8,-3.8V7.8c0,-2.3 1.5,-3.8 3.8,-3.8z" />
 </vector>
