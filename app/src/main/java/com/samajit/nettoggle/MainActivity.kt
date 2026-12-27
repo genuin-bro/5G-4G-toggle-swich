@@ -17,6 +17,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var txtModeDescription: TextView
     private lateinit var modeButtons: List<Button>
     private lateinit var callAutomationSwitch: SwitchCompat
+    private var latestModeRequest = 0
 
     private val permissionListener = Shizuku.OnRequestPermissionResultListener { _, grantResult ->
         refreshDashboard(if (grantResult == PackageManager.PERMISSION_GRANTED)
@@ -59,9 +60,11 @@ class MainActivity : AppCompatActivity() {
             txtStatus.text = "Call in progress — Auto stays active. ${modeName(mode)} will be restored after the call."
             return
         }
+        val requestId = ++latestModeRequest
         txtStatus.text = "Switching network to ${modeName(mode)}…"
         NetworkModeController.applyMode(this, mode) { success ->
             runOnUiThread {
+                if (requestId != latestModeRequest) return@runOnUiThread
                 if (!success) {
                     prefs.edit().putInt("network_mode", previous).apply()
                     renderMode(previous)
