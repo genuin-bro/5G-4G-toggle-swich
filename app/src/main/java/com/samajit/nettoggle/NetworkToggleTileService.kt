@@ -54,13 +54,14 @@ class NetworkToggleTileService : TileService() {
 
         NetworkModeController.applyMode(this, next) { success ->
             mainHandler.post {
-                if (!success) {
+                val latestMode = prefs.getInt(keyMode, NetworkModeController.MODE_AUTO)
+                if (!success && latestMode == next) {
                     prefs.edit().putInt(keyMode, current).apply()
                     renderMode(current)
                     qsTile.subtitle = "Change failed — tap to retry"
                     qsTile.updateTile()
                 } else {
-                    renderMode(next)
+                    renderMode(prefs.getInt(keyMode, NetworkModeController.MODE_AUTO))
                 }
             }
         }
